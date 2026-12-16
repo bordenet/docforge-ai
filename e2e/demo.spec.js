@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Demo Mode', () => {
   test('demo data module is importable', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Verify the demo-data module can be loaded
     const hasDemoModule = await page.evaluate(async () => {
@@ -20,7 +20,7 @@ test.describe('Demo Mode', () => {
 
   test('demo data has valid one-pager content', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const demoData = await page.evaluate(async () => {
       const module = await import('/shared/js/demo-data.js');
@@ -37,7 +37,7 @@ test.describe('Demo Mode', () => {
 
   test('demo data phases have markdown structure', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const phases = await page.evaluate(async () => {
       const module = await import('/shared/js/demo-data.js');
@@ -59,7 +59,7 @@ test.describe('Demo Mode', () => {
 
   test('hasDemoData returns correct values', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const results = await page.evaluate(async () => {
       const module = await import('/shared/js/demo-data.js');

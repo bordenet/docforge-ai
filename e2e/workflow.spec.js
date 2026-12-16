@@ -15,7 +15,7 @@ test.describe('Complete Workflow', () => {
   // Clear IndexedDB before each test to start fresh
   test.beforeEach(async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Clear IndexedDB for clean state
     await page.evaluate(async () => {
@@ -29,7 +29,7 @@ test.describe('Complete Workflow', () => {
 
     // Reload to ensure clean state
     await page.reload();
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
   });
 
   test('creates project with template and pre-fills form', async ({ page }) => {
@@ -54,7 +54,7 @@ test.describe('Complete Workflow', () => {
   test('submits form and navigates to phase 1', async ({ page }) => {
     // Navigate to new project form
     await page.goto('/assistant/?type=one-pager#new');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Fill form manually (use actual field IDs from config)
     await page.fill('#title', 'E2E Test Project');
@@ -82,7 +82,7 @@ test.describe('Complete Workflow', () => {
 
     // Create a project first
     await page.goto('/assistant/?type=one-pager#new');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
     await page.fill('#title', 'Clipboard Test Project');
     await page.fill('#problemStatement', 'Testing clipboard');
     await page.fill('#proposedSolution', 'Copy prompt functionality');
@@ -105,7 +105,7 @@ test.describe('Complete Workflow', () => {
   test('saves response and advances to next phase', async ({ page }) => {
     // Create a project
     await page.goto('/assistant/?type=one-pager#new');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
     await page.fill('#title', 'Phase Advance Test');
     await page.fill('#problemStatement', 'Testing phase advancement');
     await page.fill('#proposedSolution', 'Save response and advance');
@@ -139,7 +139,7 @@ test.describe('Complete Workflow', () => {
   test('completes all 3 phases and shows completion banner', async ({ page }) => {
     // Create project
     await page.goto('/assistant/?type=one-pager#new');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
     await page.fill('#title', 'Full Workflow Test');
     await page.fill('#problemStatement', 'Test complete workflow');
     await page.fill('#proposedSolution', 'Complete all 3 phases');
