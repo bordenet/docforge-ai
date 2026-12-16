@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Storage (IndexedDB)', () => {
   test('can navigate to new project', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Navigate to new project view
     const newBtn = page.locator('#btn-new-project');
@@ -15,7 +15,7 @@ test.describe('Storage (IndexedDB)', () => {
 
   test('app container exists', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Check that app container exists and is visible
     const appContainer = page.locator('#app-container');
@@ -24,7 +24,7 @@ test.describe('Storage (IndexedDB)', () => {
 
   test('storage info shows in footer', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const storageInfo = page.locator('#storage-info');
     await expect(storageInfo).toBeVisible();
@@ -32,7 +32,7 @@ test.describe('Storage (IndexedDB)', () => {
 
   test('IndexedDB is accessible', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Verify IndexedDB is working
     const canOpenDb = await page.evaluate(() => {
@@ -55,7 +55,7 @@ test.describe('Storage (IndexedDB)', () => {
 
   test('each document type configures unique dbName', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Verify the plugin system correctly assigns different dbNames
     // by checking the expected names exist in the plugin configs
@@ -64,10 +64,10 @@ test.describe('Storage (IndexedDB)', () => {
 
     // Visit multiple doc types - if dbNames were the same, there would be conflicts
     await page.goto('/assistant/?type=prd');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     await page.goto('/assistant/?type=adr');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     expect(errors).toHaveLength(0);
   });

@@ -6,7 +6,7 @@ test.describe('Validator (project-attached mode)', () => {
   }) => {
     // Seed a project via the shared storage module (IndexedDB)
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-1';
     const markdown =
@@ -43,7 +43,7 @@ test.describe('Validator (project-attached mode)', () => {
     page,
   }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-2';
     const seed = '# Seed v1\n\nHello';
@@ -75,7 +75,7 @@ test.describe('Validator (project-attached mode)', () => {
 
   test('can apply validator edits back to the Assistant project phase output', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-3';
     const seed = '# Seed\n\nHello';
@@ -119,7 +119,7 @@ test.describe('Validator (project-attached mode)', () => {
 
   test('locks document type switching controls in attached mode', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-4';
     const seed = '# Seed\n\nHello';
@@ -171,7 +171,7 @@ test.describe('Validator (project-attached mode)', () => {
 
   test('can revert a diverged draft back to the canonical project output', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-7';
     const canonical = '# Canonical\n\nHello';
@@ -238,7 +238,7 @@ test.describe('Validator (project-attached mode)', () => {
     page,
   }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-6';
     const seed = '# Seed\n\nHello';
@@ -279,7 +279,7 @@ test.describe('Validator (project-attached mode)', () => {
       page,
     }) => {
       await page.goto(`/assistant/?type=${doc.type}`);
-      await page.waitForLoadState('networkidle');
+      await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
       const projectId = `e2e-attached-tune-refine-${doc.type}-legacy-1`;
       const seed = `# Seed (${doc.type})\n\nHello`;
@@ -320,7 +320,7 @@ test.describe('Validator (project-attached mode)', () => {
       expect(saved.phase3_output).toBe(updated);
 
       const [popup] = await Promise.all([page.waitForEvent('popup'), page.click('#validate-btn')]);
-      await popup.waitForLoadState('networkidle');
+      await popup.waitForLoadState('load');
       await expect(popup.locator('#attached-badge')).toBeVisible();
       await expect(popup.locator('#editor')).toHaveValue(updated);
     });
@@ -329,7 +329,7 @@ test.describe('Validator (project-attached mode)', () => {
       page,
     }) => {
       await page.goto(`/assistant/?type=${doc.type}`);
-      await page.waitForLoadState('networkidle');
+      await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
       const projectId = `e2e-attached-tune-refine-${doc.type}-nested-1`;
       const seed = `# Seed (${doc.type})\n\nHello`;
@@ -356,7 +356,7 @@ test.describe('Validator (project-attached mode)', () => {
       await expect(page.locator('#toast-container')).toContainText('Your document is complete!');
 
       const [popup] = await Promise.all([page.waitForEvent('popup'), page.click('#validate-btn')]);
-      await popup.waitForLoadState('networkidle');
+      await popup.waitForLoadState('load');
       await expect(popup.locator('#attached-badge')).toBeVisible();
       await expect(popup.locator('#editor')).toHaveValue(updated);
     });
@@ -368,7 +368,7 @@ test.describe('Validator (project-attached mode)', () => {
       await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 
       await page.goto(`/assistant/?type=${doc.type}`);
-      await page.waitForLoadState('networkidle');
+      await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
       const projectId = `e2e-attached-copy-final-${doc.type}-1`;
       const seed = `# Seed (${doc.type})\n\nHello`;
@@ -410,7 +410,7 @@ test.describe('Validator (project-attached mode)', () => {
       expect(clipboard).toBe(updated);
 
       const [popup] = await Promise.all([page.waitForEvent('popup'), page.click('#validate-btn')]);
-      await popup.waitForLoadState('networkidle');
+      await popup.waitForLoadState('load');
       await expect(popup.locator('#attached-badge')).toBeVisible();
       await expect(popup.locator('#editor')).toHaveValue(updated);
     });
@@ -418,7 +418,7 @@ test.describe('Validator (project-attached mode)', () => {
 
   test('shows an attached-mode error state when phase output is empty', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-5';
 
@@ -451,7 +451,7 @@ test.describe('Validator (project-attached mode)', () => {
     page,
   }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const projectId = 'e2e-attached-project-6';
     await page.evaluate(

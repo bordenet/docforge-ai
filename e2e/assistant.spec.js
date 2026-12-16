@@ -19,14 +19,14 @@ test.describe('Assistant', () => {
     page.on('pageerror', (error) => errors.push(error.message));
 
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     expect(errors).toHaveLength(0);
   });
 
   test('displays correct title for default document type', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     await expect(page).toHaveTitle(/One-Pager Assistant/);
     await expect(page.locator('#header-icon')).toContainText('📄');
@@ -34,7 +34,7 @@ test.describe('Assistant', () => {
 
   test('document type selector contains all document types', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Click button to open dropdown menu
     const menuBtn = page.locator('#doc-type-btn');
@@ -57,7 +57,7 @@ test.describe('Assistant', () => {
 
   test('switching document type updates URL', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Click button to open dropdown menu
     const menuBtn = page.locator('#doc-type-btn');
@@ -73,7 +73,7 @@ test.describe('Assistant', () => {
 
   test('new project button navigates to #new', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     const newBtn = page.locator('#btn-new-project');
     if (await newBtn.isVisible()) {
@@ -88,7 +88,7 @@ test.describe('Assistant', () => {
       page.on('pageerror', (error) => errors.push(error.message));
 
       await page.goto(`/assistant/?type=${docType.id}`);
-      await page.waitForLoadState('networkidle');
+      await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
       expect(errors).toHaveLength(0);
       await expect(page.locator('#header-icon')).toContainText(docType.icon);
@@ -97,7 +97,7 @@ test.describe('Assistant', () => {
 
   test('export all button is visible in header', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Button is in the static header, not the dynamic content
     const exportAllBtn = page.locator('header #export-all-btn');
@@ -107,7 +107,7 @@ test.describe('Assistant', () => {
 
   test('import button is visible in header', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Button is in the static header, not the dynamic content
     const importBtn = page.locator('header #import-btn');
@@ -118,7 +118,7 @@ test.describe('Assistant', () => {
   test('export all button triggers download', async ({ page }) => {
     // Create a project first
     await page.goto('/assistant/?type=one-pager#new');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
     await page.fill('#title', 'Export Test Project');
     await page.fill('#problemStatement', 'Test export functionality');
     await page.fill('#proposedSolution', 'Click export button');
@@ -127,7 +127,7 @@ test.describe('Assistant', () => {
 
     // Go back to home page
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Set up download listener
     const downloadPromise = page.waitForEvent('download', { timeout: 5000 });
@@ -142,7 +142,7 @@ test.describe('Assistant', () => {
 
   test('about link opens about modal', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Click about link
     await page.click('#about-link');
@@ -157,7 +157,7 @@ test.describe('Assistant', () => {
 
   test('about modal can be closed', async ({ page }) => {
     await page.goto('/assistant/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
 
     // Open modal
     await page.click('#about-link');
@@ -184,7 +184,7 @@ test.describe('Phase Output Substitution', () => {
 
     // Create a project and complete phase 1
     await page.goto('/assistant/?type=one-pager#new');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
     await page.fill('#title', 'Phase Output Test');
     await page.fill('#problemStatement', 'Test problem');
     await page.fill('#proposedSolution', 'Test solution');
@@ -220,7 +220,7 @@ test.describe('Phase Output Substitution', () => {
 
     // Create a project and complete phases 1 and 2
     await page.goto('/assistant/?type=one-pager#new');
-    await page.waitForLoadState('networkidle');
+    await page.locator('#app-container > *').first().waitFor({ state: 'attached' });
     await page.fill('#title', 'Phase 3 Output Test');
     await page.fill('#problemStatement', 'Test problem for phase 3');
     await page.fill('#proposedSolution', 'Test solution for phase 3');

@@ -19,14 +19,14 @@ test.describe('Validator', () => {
     page.on('pageerror', (error) => errors.push(error.message));
 
     await page.goto('/validator/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
     expect(errors).toHaveLength(0);
   });
 
   test('displays correct title for document type', async ({ page }) => {
     await page.goto('/validator/?type=prd');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
     await expect(page).toHaveTitle(/Validator/);
     await expect(page.locator('#header-title')).toContainText(
@@ -36,7 +36,7 @@ test.describe('Validator', () => {
 
   test('document type selector contains all document types', async ({ page }) => {
     await page.goto('/validator/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
     // Click button to open dropdown menu
     const menuBtn = page.locator('#doc-type-btn');
@@ -53,7 +53,7 @@ test.describe('Validator', () => {
 
   test('editor textarea is visible', async ({ page }) => {
     await page.goto('/validator/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
     const editor = page.locator('#editor');
     await expect(editor).toBeVisible();
@@ -61,7 +61,7 @@ test.describe('Validator', () => {
 
   test('scorecard shows initial state', async ({ page }) => {
     await page.goto('/validator/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
     const scoreTotal = page.locator('#score-total');
     await expect(scoreTotal).toContainText('--');
@@ -72,7 +72,7 @@ test.describe('Validator', () => {
 
   test('validate button triggers scoring', async ({ page }) => {
     await page.goto('/validator/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
     // Enter some content
     const editor = page.locator('#editor');
@@ -91,7 +91,7 @@ test.describe('Validator', () => {
 
   test('clear button resets editor', async ({ page }) => {
     await page.goto('/validator/?type=one-pager');
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
     const editor = page.locator('#editor');
     await editor.fill('Some test content');
@@ -108,7 +108,7 @@ test.describe('Validator', () => {
       page.on('pageerror', (error) => errors.push(error.message));
 
       await page.goto(`/validator/?type=${docType.id}`);
-      await page.waitForLoadState('networkidle');
+      await expect(page.locator('#doc-type-label')).toHaveText(/^(?!Document$).+/);
 
       expect(errors).toHaveLength(0);
     });
